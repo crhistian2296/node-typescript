@@ -5,10 +5,11 @@ import { fileURLToPath } from "url";
 import { errorHandler } from "./error-handler.js";
 
 export class Server {
+  private serverListener?: any;
   private readonly port;
   private readonly publicPath;
   private readonly routes: Router;
-  private app: Express = express();
+  public app: Express = express();
 
   constructor(options: { port: number; publicPath: string; routes: Router }) {
     this.port = options.port;
@@ -39,8 +40,12 @@ export class Server {
 
     this.app.use(errorHandler);
 
-    this.app.listen(this.port, () => {
+    this.serverListener = this.app.listen(this.port, () => {
       console.debug(`Server is running on port ${this.port}`);
     });
+  }
+  public close() {
+    if (!this.serverListener) return;
+    this.serverListener.close();
   }
 }

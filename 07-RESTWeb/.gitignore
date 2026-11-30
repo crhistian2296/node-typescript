@@ -5,4 +5,5 @@ postgres/
 .claude
 .windsurf
 skills-lock.json
-
+.vitest/
+.env.test

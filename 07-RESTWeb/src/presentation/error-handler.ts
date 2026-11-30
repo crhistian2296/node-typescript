@@ -7,7 +7,7 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   }
 
   if (error instanceof NotFoundError) {
-    return res.status(404).json({ error: error.message });
+    return res.status(error.statusCode).json({ error: error.message });
   }
 
   console.error(error);
