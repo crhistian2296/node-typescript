@@ -27,4 +27,17 @@ const userSchema = new mongoose.Schema({
   },
 });
 
+userSchema.set("toJSON", {
+  virtuals: true,
+  versionKey: false,
+  transform: function (
+    doc,
+    ret: { _id?: unknown; password?: unknown },
+    options,
+  ) {
+    delete ret._id;
+    delete ret.password;
+  },
+});
+
 export const UserModel = mongoose.model("User", userSchema);

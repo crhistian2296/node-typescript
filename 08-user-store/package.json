@@ -7,6 +7,7 @@
     "dev": "tsnd --respawn --clear src/app.ts",
     "build": "rimraf ./dist && tsc",
     "start": "pnpm run build && node dist/app.js",
+    "seed": "tsnd ./src/data/seed/seed.ts",
     "lint": "eslint . --ext .ts"
   },
   "keywords": [],

@@ -17,4 +17,8 @@ export class MongoDatabase {
       throw error; // Rethrow the error if you want to handle it further up the call stack
     }
   }
+
+  static async disconnect() {
+    await mongoose.disconnect();
+  }
 }
